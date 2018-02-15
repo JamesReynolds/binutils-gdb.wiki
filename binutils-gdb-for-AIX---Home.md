@@ -20,10 +20,12 @@ It creates object files that can be linked with both the AIX linker and the GNU 
 However... these results are often wrong:
 
 * [x] 32-bit hello world in C (gcc 6.1.0)
+* [ ] 32-bit exception catching in C++ from assembler (gcc 6.1.0)
+  * Fails with relocation errors
+* [ ] 32-bit exception catching in C++ from source (gcc 6.1.0)
+  * Fails to compile with a segfault
 * [ ] 64-bit hello world in C
   * Illegal instruction
-* [ ] 32-bit exception catching in C++ (gcc 6.1.0)
-  * Fails with exception not caught
 * [ ] 64-bit hello world in C++
   * Illegal instruction
 
@@ -44,7 +46,7 @@ $ make install
 
 ## How do I test it?
 
-* Fill the sysroot directory by finding files on an AIX box:
+* Fill the sysroot directory by finding files on an AIX box that has gcc 6.1.0 installed:
 
 ```
 AIX $ cd / ; find ./ -name *.o -o -name *.h -o -name *.exp -o -name *.a -name *.so | cpio -oLV > out.cpio
@@ -66,11 +68,15 @@ $ ../gcc-6.1.0/configure \
     --enable-version-specific-runtime-libs --disable-nls \
     --enable-decimal-float=dpd --with-cloog=no --with-ppl=no \
     --disable-libstdcxx-pch --enable-__cxa_atext
-$ make
-$ make install
+$ make -k
+$ make install -k
 ```
+
+*Note:* This will fail until this work has progressed much further... but enough will be completed for testing.
 
 ```
 $ cd test
 $ ./binutils-gdb/test.sh ../aix6.1-toolchain
 ```
+
+*Note:* This will fail too - see the checkboxes at the start.
