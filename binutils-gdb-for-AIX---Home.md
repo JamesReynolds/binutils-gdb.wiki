@@ -60,7 +60,7 @@ $ cd build_gcc
 $ ../gcc-6.1.0/configure \
     --target=powerpc-ibm-aix6.1 \
     --prefix=$(pwd)/aix6.1-toolchain \
-    --with-sysroot=$(pwd)/aix6.1-toolchain/sysroot
+    --with-sysroot=$(pwd)/aix6.1-toolchain/sysroot \
     --with-gnu-as --with-gnu-ld \
     --enable-languages=c,c++ \
     --enable-version-specific-runtime-libs --disable-nls \
