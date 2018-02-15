@@ -8,7 +8,7 @@ Its a work-in-progress fork of binutils to support AIX XCOFF to enable cross-com
 
 Developing on AIX is non-trivial and requires a dedicated power machine. Cross-compiling for development purposes allows a faster write-compile-test loop as only the testing portion requires an SSH connection to a real machine.
 
-The goal is to be able to get binaries that work more often than not for dev and test. Production use of this i s not on the cards.
+The goal is to be able to get binaries that work more often than not for dev and test. Production use of this is not on the cards.
 
 ## Where has it got so far?
 
